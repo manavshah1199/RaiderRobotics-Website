@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Record | Raider Robotics</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="page-title"><h2>Team Record</h2><p class="lead">Live stats, results and awards, updated automatically from <a href="https://ftcscout.org/teams/17670">FTC Scout</a>.</p></div>
+
+  <section>
+    <h3 style="margin-bottom:14px">Season <span id="season-name">26-27</span> Stats</h3>
+    <div class="stats loading" id="quick-stats"><p class="lead">Loading stats…</p></div>
+    <p class="note">OPR (offensive power rating) estimates how many points we add to our alliance each match, not counting penalties.</p>
+  </section>
+
+  <section>
+    <h3 style="margin-bottom:14px">This Season's Events</h3>
+    <div class="table-wrap loading" id="events"><p class="lead">Loading events…</p></div>
+  </section>
+
+  <section>
+    <h3 style="margin-bottom:14px">Results &amp; Awards by Season</h3>
+    <div class="table-wrap loading" id="history"><p class="lead">Loading history…</p></div>
+  </section>
+
+  <p class="note" id="updated"></p>
+  <a class="btn" href="https://ftcscout.org/teams/17670" target="_blank" rel="noopener">Full stats on FTC Scout</a>
+</main>
+<script src="js/site.js"></script>
+<script src="js/record.js"></script>
+</body>
+</html>
