@@ -3,26 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Upcoming Events | Raider Robotics</title>
+<title>Upcoming Events | Team Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main>
-  <div class="page-title"><h2>Upcoming Events</h2><p class="lead">Competitions, meetings and outreach on the calendar.</p></div>
+  <div class="page-title">
+    <h2>Upcoming Events</h2>
+    <p class="lead">Our 26-27 season schedule.</p>
+    <div class="page-countdown"><div class="countdown" data-countdown></div></div>
+  </div>
+
   <section>
-    <div class="grid">
-      <div class="card"><h3>Kickoff</h3><p>Date · Location</p></div>
-      <div class="card"><h3>League Meet 1</h3><p>Date · Location</p></div>
-      <div class="card"><h3>League Meet 2</h3><p>Date · Location</p></div>
-      <div class="card"><h3>League Tournament</h3><p>Date · Location</p></div>
-      <div class="card"><h3>State Championship</h3><p>Date · Location</p></div>
-    </div>
-  </section>
-  <section>
-    <h3>Calendar</h3>
-    <div class="ph wide">Google Calendar embed</div>
+    <h3 style="margin-bottom:6px">Our Schedule</h3>
+    <p class="lead">Fill in each event in <code>js/schedule.js</code> (date, time, venue and address). The countdown starts on its own once dates are in.</p>
+    <ol class="schedule" id="our-schedule"></ol>
   </section>
 </main>
 <script src="js/site.js"></script>
+<script src="js/schedule.js"></script>
 </body>
 </html>

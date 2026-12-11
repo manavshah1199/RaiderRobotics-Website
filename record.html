@@ -3,33 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Record | Raider Robotics</title>
+<title>Team Record | Team Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main>
-  <div class="page-title"><h2>Team Record</h2><p class="lead">Live stats, results and awards, updated automatically from <a href="https://ftcscout.org/teams/17670">FTC Scout</a>.</p></div>
+  <div class="page-title"><h2>Team Record</h2><p class="lead">Stats, results and awards across our seasons.</p></div>
 
   <section>
-    <h3 style="margin-bottom:14px">Season <span id="season-name">26-27</span> Stats</h3>
-    <div class="stats loading" id="quick-stats"><p class="lead">Loading stats…</p></div>
+    <h3 style="margin-bottom:14px">Season 26-27 Stats</h3>
+    <div class="stats"><div class="card stat"><b>XX.X</b>Total OPR<span class="rank">#XXX of X,XXX</span></div><div class="card stat"><b>XX.X</b>Auto OPR<span class="rank">#XXX of X,XXX</span></div><div class="card stat"><b>XX.X</b>TeleOp OPR<span class="rank">#XXX of X,XXX</span></div><div class="card stat"><b>XX.X</b>Endgame OPR<span class="rank">#XXX of X,XXX</span></div></div>
     <p class="note">OPR (offensive power rating) estimates how many points we add to our alliance each match, not counting penalties.</p>
   </section>
 
   <section>
     <h3 style="margin-bottom:14px">This Season's Events</h3>
-    <div class="table-wrap loading" id="events"><p class="lead">Loading events…</p></div>
+    <div class="table-wrap"><table><tr><th>Event</th><th>Date</th><th>Rank</th><th>W-L-T</th><th>OPR</th><th>High Score</th></tr><tr><td>Event name</td><td>XX/XX/XXXX</td><td>X</td><td>X-X-X</td><td>XX.X</td><td>XXX</td></tr><tr><td>Event name</td><td>XX/XX/XXXX</td><td>X</td><td>X-X-X</td><td>XX.X</td><td>XXX</td></tr><tr><td>Event name</td><td>XX/XX/XXXX</td><td>X</td><td>X-X-X</td><td>XX.X</td><td>XXX</td></tr></table></div>
   </section>
 
   <section>
     <h3 style="margin-bottom:14px">Results &amp; Awards by Season</h3>
-    <div class="table-wrap loading" id="history"><p class="lead">Loading history…</p></div>
+    <div class="table-wrap"><table><tr><th>Season</th><th>Events</th><th>Awards</th></tr><tr><td>26-27</td><td>Event name</td><td>Award name</td></tr><tr><td>25-26</td><td>Event name</td><td>Award name</td></tr><tr><td>24-25</td><td>Event name</td><td>Award name</td></tr><tr><td>23-24</td><td>Event name</td><td>Award name</td></tr><tr><td>22-23</td><td>Event name</td><td>Award name</td></tr><tr><td>21-22</td><td>Event name</td><td>Award name</td></tr><tr><td>20-21</td><td>Event name</td><td>Award name</td></tr><tr><td>19-20</td><td>Event name</td><td>Award name</td></tr></table></div>
   </section>
 
-  <p class="note" id="updated"></p>
-  <a class="btn" href="https://ftcscout.org/teams/17670" target="_blank" rel="noopener">Full stats on FTC Scout</a>
+  <a class="btn" href="https://ftcscout.org" target="_blank" rel="noopener">Full stats on FTC Scout</a>
 </main>
 <script src="js/site.js"></script>
-<script src="js/record.js"></script>
 </body>
 </html>
