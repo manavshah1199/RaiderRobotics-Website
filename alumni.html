@@ -3,23 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alumni | Team Name</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Alumni | Raider Robotics 17670</title>
+<meta name="description" content="Where Raider Robotics members went next, and the games they played.">
+<meta property="og:title" content="Alumni | Raider Robotics 17670">
+<meta property="og:description" content="Where Raider Robotics members went next, and the games they played.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232691">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>[data-in] { opacity: 1 !important; transform: none !important; }</style></noscript>
+<script src="js/content.js"></script>
+<script src="js/join-emails.js"></script>
+<script src="js/brand.js"></script>
+<script src="js/bees.js" defer></script>
+<script src="js/comb.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/pages.js" defer></script>
 </head>
 <body>
-<main>
-  <div class="page-title"><h2>Alumni</h2><p class="lead">Where our former members are now.</p></div>
-  <section>
-    <div class="grid">
-      <div class="card"><div class="ph">Photo</div><h3>Alum 1</h3><p>Class of 20XX · College / Major</p></div>
-      <div class="card"><div class="ph">Photo</div><h3>Alum 2</h3><p>Class of 20XX · College / Major</p></div>
-      <div class="card"><div class="ph">Photo</div><h3>Alum 3</h3><p>Class of 20XX · College / Major</p></div>
-    </div>
-  </section>
+<script src="js/shell.js"></script>
+<main id="main">
+<section class="head"><div class="wrap badge"><div><h1>Once a Raider</h1><p class="lede">The people who built the team we get to be on: where they went, what they played and what still makes them laugh.</p></div><img class="knight" src="images/knight.webp" width="480" height="524" alt="The Raider knight, our school mascot"></div></section>
+<section><div class="wrap"><div class="rail-head"><div><h2>Where they are now</h2><p class="lede" id="alumni-note"></p></div><div class="rail-nav"><button type="button" aria-label="Previous"><svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 12 20"><path d="m2 2 8 8-8 8"/></svg></button></div></div>
+<ul class="rail" id="alumni" tabindex="0" aria-label="Alumni"></ul>
+<div class="ask" style="margin-top:44px"><div><h2>Were you on the team?</h2><p>Send us your years on the team, your major and university, your favorite FTC game, your funniest moment and a photo.</p></div><div class="btns"><a class="btn" data-mail="alumni" href="mailto:raiderrobotics@spfk12.org?subject=Raider%20Robotics%20alumni">Send us yours</a></div></div></div></section>
+<section class="mist"><div class="wrap"><h2>A game for every year</h2><p class="lede">FIRST invents a new challenge each September. Which ones were yours?</p><ul class="games" id="games"></ul></div></section>
 </main>
-<script src="js/site.js"></script>
 </body>
 </html>

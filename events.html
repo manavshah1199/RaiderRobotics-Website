@@ -3,27 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Upcoming Events | Team Name</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Events | Raider Robotics 17670</title>
+<meta name="description" content="Where to see Raider Robotics next, and where we have been this season.">
+<meta property="og:title" content="Events | Raider Robotics 17670">
+<meta property="og:description" content="Where to see Raider Robotics next, and where we have been this season.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232691">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>[data-in] { opacity: 1 !important; transform: none !important; }</style></noscript>
+<script src="js/content.js"></script>
+<script src="js/join-emails.js"></script>
+<script src="js/brand.js"></script>
+<script src="js/bees.js" defer></script>
+<script src="js/comb.js" defer></script>
+<script src="js/ftc-snapshot.js" defer></script>
+<script src="js/ftc.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/pages.js" defer></script>
 </head>
 <body>
-<main>
-  <div class="page-title">
-    <h2>Upcoming Events</h2>
-    <p class="lead">Our 26-27 season schedule.</p>
-    <div class="page-countdown"><div class="countdown" data-countdown></div></div>
-  </div>
-
-  <section>
-    <h3 style="margin-bottom:6px">Our Schedule</h3>
-    <p class="lead">Fill in each event in <code>js/schedule.js</code> (date, time, venue and address). The countdown starts on its own once dates are in.</p>
-    <ol class="schedule" id="our-schedule"></ol>
-  </section>
+<script src="js/shell.js"></script>
+<main id="main">
+<section class="head"><div class="wrap"><div><h1>Come see us compete</h1><p class="lede">Meets are free, loud and friendly to first-timers. Stop by our pit and ask to see the robot.</p></div><div data-countdown hidden class="countdown"></div></div></section>
+<section data-sidecomb><div class="wrap"><h2>Our season so far</h2>
+  <div class="flight" id="flight"><ol></ol></div>
+</div></section>
+<section class="mist"><div class="wrap"><h2>Still to come in our league</h2><p class="lede">These are the remaining Northern League dates and the state championship. Teams are assigned to specific meets, so check the countdown above for ours.</p><ul class="dates" id="dates"></ul><p class="small-print">Dates from <span data-ftc="source">FTC Scout</span>.</p></div></section>
 </main>
-<script src="js/site.js"></script>
-<script src="js/schedule.js"></script>
 </body>
 </html>

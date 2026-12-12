@@ -3,156 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Name | FTC Team</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Raider Robotics | FTC Team 17670, Scotch Plains-Fanwood High School</title>
+<meta name="description" content="Raider Robotics is the FIRST Tech Challenge team of Scotch Plains-Fanwood High School in New Jersey. Meet the team, the robot and our BIOBUZZ season.">
+<meta property="og:title" content="Raider Robotics | FTC Team 17670, Scotch Plains-Fanwood High School">
+<meta property="og:description" content="Raider Robotics is the FIRST Tech Challenge team of Scotch Plains-Fanwood High School in New Jersey. Meet the team, the robot and our BIOBUZZ season.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232691">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>
-  // Show the intro once per visit, and never for people who turn off animations.
-  try {
-    if (!sessionStorage.getItem("introSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      document.documentElement.classList.add("intro");
-  } catch (e) {}
-</script>
+<noscript><style>[data-in] { opacity: 1 !important; transform: none !important; }</style></noscript>
+<script src="js/content.js"></script>
+<script src="js/join-emails.js"></script>
+<script src="js/brand.js"></script>
+<script src="js/bees.js" defer></script>
+<script src="js/comb.js" defer></script>
+<script src="js/ftc-snapshot.js" defer></script>
+<script src="js/ftc.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/pages.js" defer></script>
+<script src="js/home.js" defer></script>
 </head>
 <body>
-<div id="intro" aria-hidden="true">
-  <div class="door door-top"></div>
-  <div class="door door-bottom"></div>
-  <div class="intro-stage">
-    <svg class="intro-logo" viewBox="-110 -110 220 220">
-      <circle class="cad-line" r="104"/>
-      <path class="cad-line" d="M-110 0 H110 M0 -110 V110"/>
-      <g class="gear-spin">
-        <path class="gear-outline"/>
-        <circle class="gear-disc" r="64"/>
-      </g>
-      <g class="arm" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="-18" y="30" width="48" height="12" rx="4" stroke="none"/>
-        <g class="link-1">
-          <line x1="6" y1="26" x2="28" y2="-14" stroke-width="14"/>
-          <g class="link-2">
-            <line x1="28" y1="-14" x2="-22" y2="-22" stroke-width="11"/>
-            <g class="claw-a"><path d="M-22 -22 L-38 -36 L-48 -30" fill="none" stroke-width="6"/></g>
-            <g class="claw-b"><path d="M-22 -22 L-38 -8 L-48 -14" fill="none" stroke-width="6"/></g>
-            <circle class="arm-joint" cx="-22" cy="-22" r="5"/>
-          </g>
-          <circle class="arm-joint" cx="28" cy="-14" r="6"/>
-        </g>
-        <circle class="arm-joint" cx="6" cy="26" r="6"/>
-      </g>
-    </svg>
-    <p class="intro-title"><b data-team="name">Team Name</b><span>FTC Team #<i data-team="number">XXXXX</i></span></p>
+<script src="js/shell.js"></script>
+<main id="main">
+<section class="hero">
+  <div class="hero-hive"></div>
+  <div class="wrap hero-text">
+    <h1>Raider Robotics</h1>
+    <p>We’re 15 students at Scotch Plains-Fanwood High School who design, build and code a robot every year, then share what we learn with our town.</p>
+    <div class="btns"><a class="btn" href="season.html">See our season</a><a class="btn quiet" href="team.html">Meet the team</a></div>
   </div>
-  <small class="intro-skip">click to skip</small>
-</div>
-<script src="js/intro.js"></script>
-<div class="hero">
-  <img class="hero-photo" src="images/team.jpg" alt="Our team" onerror="this.closest('.hero').classList.add('no-photo'); this.remove()">
-  <div class="hero-photo-ph"><span>Full team photo &middot; save as images/team.jpg</span></div>
-  <div class="hero-content">
-    <span data-logo="hero-logo"></span>
-    <h1><i data-team="name">Team Name</i><br><span>FTC Team #<i data-team="number">XXXXX</i></span></h1>
-    <p><span data-team="school">Your School</span>'s FIRST Tech Challenge team. We design, build and program robots, and bring STEM to our community.</p>
-    <a class="btn" href="season.html">This Season</a>
-    <a class="btn ghost" href="team.html">Meet the Team</a>
+  <div class="hero-team">
+    <img src="images/team-cut.webp" srcset="images/team-cut-small.webp 1200w, images/team-cut.webp 2200w" sizes="(min-width: 1500px) 1500px, 100vw" width="2200" height="620" fetchpriority="high" alt="The 2026&#8288;–&#8288;27 Raider Robotics team and mentors in matching bee hoodies">
   </div>
-</div>
-<div class="countdown-band"><div class="countdown" data-countdown></div></div>
-<main>
-  <section>
-    <h2>Who We Are</h2>
-    <p class="lead">Short team intro goes here: what the team does, how it competes, and the outreach it runs in your community.</p>
-    <div class="ph wide">Team photo</div>
-  </section>
+</section>
 
-  <section class="band numbers">
-   <div class="band-inner">
-    <h2>By the Numbers</h2>
-    <div class="num-grid">
-      <div class="num-tile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
-        <b class="num">XX</b><span>Seasons competing</span><small>since XXXX</small>
-      </div>
-      <div class="num-tile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg>
-        <b class="num">XX</b><span>Awards won</span><small>all-time</small>
-      </div>
-      <div class="num-tile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>
-        <b class="num">XX</b><span>Match wins this season</span><small>X-X-X record</small>
-      </div>
-      <div class="num-tile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg>
-        <b class="num">XX</b><span>World OPR rank</span><small>of X,XXX teams</small>
-      </div>
+<section>
+  <div class="wrap season">
+    <div>
+      <p class="big" data-ftc="record">11–0</p>
+      <h2 data-ftc="recordNote">Undefeated this season</h2>
+      <ul class="facts">
+        <li><span data-ftc="firsts">Ranked 1st at both meets</span></li>
+        <li><span><span data-ftc="rank">#209</span> of <span data-ftc="teams">5,265</span> teams worldwide, the <span data-ftc="top">top 4%</span></span></li>
+        <li><span>Up to <span data-ftc="tipHigh">6</span> hive tips in one match with our alliance</span></li>
+      </ul>
+      <a class="more" href="record.html">Full team record</a>
     </div>
-   </div>
-  </section>
-
-  <section>
-    <h2>Season Highlights</h2>
-    <p class="lead">Our 26-27 <i>BIOBUZZ</i> season so far.</p>
-    <ol class="timeline" id="timeline">
-      <li class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-date"><b>XXX</b><span>XX</span></div>
-          <h3>Event name</h3>
-          <p>Venue · City</p>
-          <div class="badges"><span class="badge">Rank #X</span><span class="badge">X-X-X</span><span class="badge">High score XXX</span></div>
-        </div>
-      </li>
-      <li class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-date"><b>XXX</b><span>XX</span></div>
-          <h3>Event name</h3>
-          <p>Venue · City</p>
-          <div class="badges"><span class="badge">Rank #X</span><span class="badge">X-X-X</span><span class="badge">High score XXX</span></div>
-        </div>
-      </li>
-      <li class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-date"><b>XXX</b><span>XX</span></div>
-          <h3>Event name</h3>
-          <p>Venue · City</p>
-          <div class="badges"><span class="badge">Rank #X</span><span class="badge">X-X-X</span><span class="badge">High score XXX</span></div>
-        </div>
-      </li>
-      <li class="tl-item is-next">
-        <span class="tl-dot"></span>
-        <a class="tl-card" href="events.html">
-          <div class="tl-date"><b>Next</b><span>&rarr;</span></div>
-          <h3>More to come</h3>
-          <p>See what's on the calendar.</p>
-        </a>
-      </li>
-    </ol>
-    <a class="btn ghost" href="record.html">See our full team record</a>
-  </section>
-
-  <section>
-    <div class="split">
-      <div class="video" data-yt="y5NPp_5KHuk" data-title="About FIRST Tech Challenge (2021)"></div>
-      <div>
-        <h2>What is <i>FIRST</i> Tech Challenge?</h2>
-        <p class="lead"><i>FIRST</i> Tech Challenge teams (up to 15 team members, grades 7-12) are challenged to design, build, program, and operate robots to compete in a head-to-head challenge in an alliance format.</p>
-        <p class="lead">Guided by adult coaches and mentors, students develop STEM skills and practice engineering principles, while realizing the value of hard work, innovation, and working as a team (<a href="https://www.firstinspires.org/robotics/ftc">FirstInspires.org</a>).</p>
-      </div>
+    <div>
+      <div class="comb" id="comb" data-in></div>
+      <p class="comb-note" id="comb-note" aria-live="polite"></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band soft">
-   <div class="band-inner">
-    <h2>Why <i>FIRST</i>?</h2>
-    <div class="ph wide">Content coming soon</div>
-   </div>
-  </section>
+<section>
+  <div class="wrap ways">
+    <article class="way" data-in>
+      <a class="pic blueprint" href="season.html#robot" tabindex="-1" aria-hidden="true"><img class="lines" src="images/robot/front-lines.webp" width="1133" height="1000" alt=""><img class="real" src="images/robot/front-small.webp" width="900" height="794" alt=""><i class="scan"></i></a>
+      <div><h2>We build it</h2><p>Mecanum wheels, a surgical tubing intake and a dual launcher, designed in CAD and rebuilt all season long. See what every part of it does.</p><a class="more" href="season.html#robot">Explore the robot</a></div>
+    </article>
+    <article class="way" data-in>
+      <div><a class="hive-faces" id="faces" href="team.html" tabindex="-1" aria-hidden="true"></a><p class="faces-name" id="faces-name">Point at a cell to see who’s who.</p></div>
+      <div><h2>We’re a hive</h2><p>Mechanical, programming and business all share one workshop. Three student leads keep it buzzing, and most of us work on more than one thing.</p><a class="more" href="team.html">Meet all 15 of us</a></div>
+    </article>
+    <article class="way" data-in>
+      <a class="pic" href="outreach.html" tabindex="-1" aria-hidden="true"><img src="images/photos/lego-workshop.webp" width="1400" height="1054" alt="" loading="lazy"></a>
+      <div><h2>We spread it</h2><p>Classrooms, fairs, the mall: we bring robots to people who’ve never driven one. That’s <span data-outreach="hours">156</span> hours already this season.</p><a class="more" href="outreach.html">See our outreach</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="mist">
+  <div class="wrap split">
+    <div class="video" data-yt="y5NPp_5KHuk" data-title="About FIRST Tech Challenge"></div>
+    <div><h2>New to <i>FIRST</i> Tech Challenge?</h2><p>Teams of up to 15 students in grades 7–12 design, build, program and drive a robot, then compete in alliances with other schools. Coaches and mentors guide; students do the engineering.</p><a class="more" href="https://www.firstinspires.org/robotics/ftc" target="_blank" rel="noopener">Learn more at FIRST</a></div>
+  </div>
+</section>
+
+<section class="thanks">
+  <div class="wrap">
+    <h2>Powered by people who believe in student engineers</h2>
+    <ul class="backers" data-sponsors></ul>
+    <div class="btns"><a class="btn blue" href="contact.html">Get in contact with us</a></div>
+  </div>
+</section>
 </main>
-<script src="js/site.js"></script>
-<script src="js/schedule.js"></script>
 </body>
 </html>

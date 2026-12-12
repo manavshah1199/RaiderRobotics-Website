@@ -3,34 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Record | Team Name</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Team record | Raider Robotics 17670</title>
+<meta name="description" content="Raider Robotics match results, world rankings and awards, live from FTC Scout.">
+<meta property="og:title" content="Team record | Raider Robotics 17670">
+<meta property="og:description" content="Raider Robotics match results, world rankings and awards, live from FTC Scout.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232691">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>[data-in] { opacity: 1 !important; transform: none !important; }</style></noscript>
+<script src="js/content.js"></script>
+<script src="js/join-emails.js"></script>
+<script src="js/brand.js"></script>
+<script src="js/bees.js" defer></script>
+<script src="js/comb.js" defer></script>
+<script src="js/ftc-snapshot.js" defer></script>
+<script src="js/ftc.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/record.js" defer></script>
 </head>
 <body>
-<main>
-  <div class="page-title"><h2>Team Record</h2><p class="lead">Stats, results and awards across our seasons.</p></div>
-
-  <section>
-    <h3 style="margin-bottom:14px">Season 26-27 Stats</h3>
-    <div class="stats"><div class="card stat"><b>XX.X</b>Total OPR<span class="rank">#XXX of X,XXX</span></div><div class="card stat"><b>XX.X</b>Auto OPR<span class="rank">#XXX of X,XXX</span></div><div class="card stat"><b>XX.X</b>TeleOp OPR<span class="rank">#XXX of X,XXX</span></div><div class="card stat"><b>XX.X</b>Endgame OPR<span class="rank">#XXX of X,XXX</span></div></div>
-    <p class="note">OPR (offensive power rating) estimates how many points we add to our alliance each match, not counting penalties.</p>
-  </section>
-
-  <section>
-    <h3 style="margin-bottom:14px">This Season's Events</h3>
-    <div class="table-wrap"><table><tr><th>Event</th><th>Date</th><th>Rank</th><th>W-L-T</th><th>OPR</th><th>High Score</th></tr><tr><td>Event name</td><td>XX/XX/XXXX</td><td>X</td><td>X-X-X</td><td>XX.X</td><td>XXX</td></tr><tr><td>Event name</td><td>XX/XX/XXXX</td><td>X</td><td>X-X-X</td><td>XX.X</td><td>XXX</td></tr><tr><td>Event name</td><td>XX/XX/XXXX</td><td>X</td><td>X-X-X</td><td>XX.X</td><td>XXX</td></tr></table></div>
-  </section>
-
-  <section>
-    <h3 style="margin-bottom:14px">Results &amp; Awards by Season</h3>
-    <div class="table-wrap"><table><tr><th>Season</th><th>Events</th><th>Awards</th></tr><tr><td>26-27</td><td>Event name</td><td>Award name</td></tr><tr><td>25-26</td><td>Event name</td><td>Award name</td></tr><tr><td>24-25</td><td>Event name</td><td>Award name</td></tr><tr><td>23-24</td><td>Event name</td><td>Award name</td></tr><tr><td>22-23</td><td>Event name</td><td>Award name</td></tr><tr><td>21-22</td><td>Event name</td><td>Award name</td></tr><tr><td>20-21</td><td>Event name</td><td>Award name</td></tr><tr><td>19-20</td><td>Event name</td><td>Award name</td></tr></table></div>
-  </section>
-
-  <a class="btn" href="https://ftcscout.org" target="_blank" rel="noopener">Full stats on FTC Scout</a>
+<script src="js/shell.js"></script>
+<main id="main">
+<section class="head"><div class="wrap"><div><h1>Still climbing</h1><p class="lede">Two straight 1st place Inspire Awards, three trips to the New Jersey State Championship, and the best start we’ve ever had.</p></div><div><p class="big" style="color:var(--honey);font-size:clamp(4.4rem,10vw,8.4rem)" data-ftc="record">11–0</p><p data-ftc="recordNote">Undefeated this season</p></div></div></section>
+<section><div class="wrap"><h2>What that adds up to</h2><ul class="tally" id="tally"></ul></div></section>
+<section class="theatre"><div class="wrap"><h2>Relive every match</h2><p class="lede">Watch the scores race, one honeycomb cell for every 10 points. Pick a match, or let the whole season play.</p><div id="theatre"></div>
+  <details class="sheet"><summary><b>Full score sheet</b></summary><div class="table"><table id="matches"></table></div></details></div></section>
+<section><div class="wrap"><h2 id="climb">From the top 66% to the top 4%</h2><p class="lede">Where we ranked in the world each season, by total OPR. Pick a year to see it as a share of every team.</p>
+  <div class="climb"><div class="chart" id="trend" data-in></div><div><div class="world" id="world" aria-hidden="true"></div><p id="world-say" aria-live="polite"></p></div></div></div></section>
+<section class="mist"><div class="wrap"><h2>How we score</h2><div class="stats" id="stats"></div><p class="small-print">OPR estimates how many points a robot adds to its alliance each match, not counting penalties. From <span data-ftc="source">FTC Scout</span>.</p></div></section>
+<section class="cabinet" id="cabinet"><div class="wrap"><h2>Trophy case</h2><p class="lede">Pick one to see what it’s for.</p><ul class="won shelf"></ul><div class="plaque" id="plaque" aria-live="polite"></div><h3 class="near-title">Runner-up honors</h3><ul class="near"></ul></div></section>
+<section><div class="wrap"><h2>Season by season</h2><div id="seasons" style="margin-top:28px"></div><div class="btns"><a class="btn blue" href="https://ftcscout.org/teams/17670" target="_blank" rel="noopener">See everything on FTC Scout</a></div></div></section>
 </main>
-<script src="js/site.js"></script>
 </body>
 </html>

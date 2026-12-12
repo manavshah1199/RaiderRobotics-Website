@@ -1,112 +1,98 @@
-// Shared header, footer, mobile menu and scroll animations for every page.
-// ===== Your team's info: edit these and they show up across the whole site =====
-const TEAM = {
-  name: "Team Name",
-  number: "XXXXX",              // FTC team number
-  school: "Your School",
-  town: "Your Town",
-  email: "team@yourschool.org",
-  instagram: "#",               // full link to your Instagram
-};
-// Put your team logo at images/logo.png and your full-team photo at images/team.jpg.
-const LOGO = "images/logo.png";
+// Small behaviours shared by every page. Each block looks for its own markup and
+// does nothing if the page doesn't have it.
 
-// Top menu. A [name, [...pages]] entry becomes a dropdown.
-const MENU = [
-  ["index.html", "Home"],
-  ["season.html", "Season 26-27"],
-  ["Team", [["team.html", "Competition Team"], ["club.html", "Club Team"], ["alumni.html", "Alumni"]]],
-  ["events.html", "Events"],
-  ["record.html", "Team Record"],
-  ["outreach.html", "Outreach"],
-  ["More", [["sponsors.html", "Sponsors"], ["resources.html", "Resources"]]],
-];
+// ---------- Things rise into place the first time they come on screen ----------
+{
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  window.watchIn = el => io.observe(el);
+  $$("[data-in]").forEach(watchIn);
+}
 
-const here = location.pathname.split("/").pop() || "index.html";
-// Shows the logo, or a dashed "Logo" circle until images/logo.png exists.
-const logoImg = cls => `<img class="${cls}" src="${LOGO}" alt="${TEAM.name} logo" onerror="this.outerHTML='<span class=&quot;${cls} logo-ph&quot;>Logo</span>'">`;
+// ---------- Numbers count up once ----------
+// <b data-count>156</b> in the page, or countUp(el, 209) from a script.
+function countUp(el, to, fmt = n => Math.round(n).toLocaleString("en-US")) {
+  if (el.dataset.to === String(to)) return;
+  const first = !el.dataset.to; el.dataset.to = to;
+  el.textContent = fmt(to);
+  if (!first || isCalm()) return;
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = fmt(+el.dataset.to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }).observe(el);
+}
+$$("[data-count]").forEach(el => countUp(el, +el.textContent.replace(/\D/g, "")));
 
-document.body.insertAdjacentHTML("afterbegin", `
-<header>
-  <div class="bar">
-    <a class="brand" href="index.html">${logoImg("")}<span data-team="name"></span> <small>#<span data-team="number"></span></small></a>
-    <button class="menu-btn" aria-label="Menu">&#9776;</button>
-    <nav>${MENU.map(([a, b]) => {
-      if (!Array.isArray(b)) return `<a href="${a}"${a === here ? ' class="active"' : ""}>${b}</a>`;
-      const on = b.some(([h]) => h === here);
-      return `<div class="drop${on ? " active" : ""}">
-        <button class="drop-btn" aria-expanded="false">${a}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-        <div class="drop-menu">${b.map(([h, n]) => `<a href="${h}"${h === here ? ' class="active"' : ""}>${n}</a>`).join("")}</div>
-      </div>`;
-    }).join("")}</nav>
-  </div>
-</header>`);
-
-document.body.insertAdjacentHTML("beforeend", `
-<footer>
-  <span data-team="name"></span> · FTC Team #<span data-team="number"></span> · <span data-team="school"></span><br>
-  <a href="mailto:${TEAM.email}">${TEAM.email}</a> · <a href="${TEAM.instagram}">Instagram</a>
-</footer>`);
-
-// Fill in team info anywhere a page has <span data-team="name"></span> etc.
-document.querySelectorAll("[data-team]").forEach(el => { el.textContent = TEAM[el.dataset.team] ?? ""; });
-document.querySelectorAll("[data-team-email]").forEach(el => { el.href = "mailto:" + TEAM.email; });
-document.querySelectorAll("[data-logo]").forEach(el => { el.outerHTML = logoImg(el.dataset.logo); });
-document.title = document.title.replace("Team Name", TEAM.name);
-
-// Photo slots: <div data-photo="images/team/captain-1.jpg"> shows that image, or a dashed box
-// telling you which file name to save it as.
-document.querySelectorAll("[data-photo]").forEach(el => {
-  const src = el.dataset.photo;
-  el.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
-  el.firstChild.onerror = () => { el.innerHTML = `<div class="ph">Add photo:<br>${src.replace(/\//g, "/<wbr>")}</div>`; };
-});
-
-const nav = document.querySelector("nav");
-document.querySelector(".menu-btn").onclick = () => nav.classList.toggle("open");
-// Dropdowns open on hover (desktop) and on click/tap (keyboard and phones).
-document.querySelectorAll(".drop-btn").forEach(btn => btn.onclick = e => {
-  e.stopPropagation();
-  const drop = btn.parentNode, open = !drop.classList.contains("open");
-  document.querySelectorAll(".drop.open").forEach(d => { d.classList.remove("open"); d.firstElementChild.setAttribute("aria-expanded", "false"); });
-  drop.classList.toggle("open", open);
-  btn.setAttribute("aria-expanded", open);
-});
-document.addEventListener("click", () => document.querySelectorAll(".drop.open").forEach(d => d.classList.remove("open")));
-
-// Fade things in as they scroll into view. The observer fires a little BEFORE an element
-// reaches the screen, so it's already appearing as you scroll to it (no lag).
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
-}, { rootMargin: "0px 0px 12% 0px", threshold: 0 });
-// Cards fade in on their own; a section only fades as a whole if it has no cards inside
-// (otherwise the section and its cards would wait on each other and feel slow).
-document.querySelectorAll(".card, section").forEach(el => {
-  if (el.closest(".lineup")) return;   // the team lineup has its own entrance
-  if (el.matches("section") && (el.querySelector(".card, .num-tile, .timeline") || el.classList.contains("band"))) return;
-  el.classList.add("reveal");
-  if (el.classList.contains("card")) el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.04 + "s");
-  io.observe(el);
-});
-
-// Animated blocks: number tiles and the timeline play their entrance as they come on screen.
-[[".numbers", "counted"], [".timeline", "in"], [".lineup", "in"]].forEach(([sel, cls]) =>
-  document.querySelectorAll(sel).forEach(el => new IntersectionObserver(([e], o) => {
-    if (e.isIntersecting) { el.classList.add(cls); o.disconnect(); }
-  }, { rootMargin: "0px 0px 10% 0px" }).observe(el)));
-
-// YouTube videos: show the thumbnail with a play button, and load the player only on click.
-// YouTube refuses to play embeds on pages opened straight from a file (no website address),
-// so in that case the click opens the video on YouTube instead.
-document.querySelectorAll(".video[data-yt]").forEach(box => {
-  const id = box.dataset.yt, title = box.dataset.title || "Video";
-  box.innerHTML = `<button class="yt-thumb" aria-label="Play: ${title}">
-      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
-      <span class="yt-play"></span><span class="yt-title">${title}</span></button>`;
-  box.querySelector("button").onclick = () => {
-    if (location.protocol === "file:") { window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener"); return; }
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title}"
-      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+// ---------- YouTube: show the picture, load the player only when asked ----------
+$$(".video[data-yt]").forEach(box => {
+  const id = box.dataset.yt, title = box.dataset.title;
+  box.innerHTML = `<button aria-label="Play video: ${esc(title)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="cap">${esc(title)}</span></button>`;
+  $("button", box).onclick = () => {
+    // YouTube won't play inside a page opened straight from a file, so go to YouTube instead.
+    if (location.protocol === "file:") return window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener");
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    $("iframe", box).focus();
   };
 });
+
+// ---------- Photos open large: any <a data-zoom href="big.webp"><img alt="…"></a> ----------
+{
+  const all = $$("a[data-zoom]");
+  if (all.length) {
+    document.body.insertAdjacentHTML("beforeend", `<dialog class="zoom" aria-label="Photo"><img alt=""><p></p><div><button data-step="-1">Previous</button><button data-step="1">Next</button><button data-close>Close</button></div></dialog>`);
+    const box = $(".zoom"); let at = 0;
+    const show = i => { at = (i + all.length) % all.length; const a = all[at], im = $("img", a); $("img", box).src = a.href; $("img", box).alt = im.alt; $("p", box).textContent = a.dataset.zoom || im.alt; };
+    all.forEach((a, i) => a.addEventListener("click", e => { e.preventDefault(); show(i); box.showModal(); }));
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest("[data-close]")) box.close(); const s = e.target.closest("[data-step]"); if (s) show(at + +s.dataset.step); });
+    box.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(at + 1); if (e.key === "ArrowLeft") show(at - 1); });
+  }
+}
+
+// ---------- Live facts: <span data-ftc="record"></span> fills from FTC Scout ----------
+if (window.FTC_SNAPSHOT) FTC.use(v => {
+  const q = v.quick, r = v.record, meets = v.events.filter(e => e.stats);
+  const tips = v.matches.reduce((n, m) => n + m.tips, 0), firsts = meets.filter(e => e.stats.rank === 1).length;
+  const fact = {
+    record: FTC.recordText(r),
+    recordNote: r.w && !r.l && !r.t ? "Undefeated this season" : "Wins and losses this season",
+    matches: v.matches.length,
+    rank: q && `#${q.tot.rank.toLocaleString("en-US")}`,
+    teams: q && q.count.toLocaleString("en-US"),
+    top: q && `top ${Math.max(1, Math.round(q.tot.rank / q.count * 100))}%`,
+    tips, high: Math.max(0, ...v.matches.map(m => m.us)), tipHigh: Math.max(0, ...v.matches.map(m => m.tips)),
+    firsts: firsts && firsts === meets.length && firsts > 1 ? `Ranked 1st at ${firsts === 2 ? "both" : `all ${firsts}`} meets` : firsts ? `Ranked 1st at ${firsts} of ${meets.length} meets` : `${meets.length} meets played`,
+    source: FTC.source(v),
+  };
+  $$("[data-ftc]").forEach(el => { const f = fact[el.dataset.ftc]; if (f === undefined || f === null) return; if (el.dataset.ftc === "source") el.innerHTML = f; else el.textContent = f; });
+});
+
+// ---------- Countdown to the next event ----------
+// Uses the next dated event in SCHEDULE or on our FTC Scout page. Until one is confirmed it
+// counts to our league's next meet and says so.
+if ($("[data-countdown]")) {
+  let timer;
+  FTC.use(v => {
+    const now = new Date(), at = (d, t) => new Date(`${d}T${t || "08:00"}:00`);
+    const ours = [...SCHEDULE.map(e => ({ when: at(e.date, e.time), date: e.date, name: e.name, place: e.place })),
+      ...v.events.filter(e => !SCHEDULE.some(s => s.code === e.eventCode)).map(e => ({ when: at(e.event.start), date: e.event.start, name: e.event.name, place: e.event.location.venue }))];
+    const league = v.region.filter(e => e.leagueCode === LEAGUE.code).map(e => ({ when: at(e.start), date: e.start, name: `${LEAGUE.name} ${/Tournament/.test(e.type) ? "tournament" : "meet"}`, place: e.location.venue, league: true }));
+    const next = list => list.filter(e => e.when > now).sort((a, b) => a.when - b.when)[0];
+    const e = next(ours) || next(league);
+    clearInterval(timer);
+    $$("[data-countdown]").forEach(box => {
+      box.hidden = !e; if (!e) return;
+      box.innerHTML = `<div><h2>${e.league ? "Next league date" : "Next up"}: ${esc(e.name)}</h2><p>${FTC.date(e.date, { weekday: "long", month: "long", day: "numeric" })} at ${esc(e.place.replace(/,\s*$/, ""))}${e.league ? ". Our own next meet shows here once it’s confirmed." : ""}</p></div>
+        <div class="clock" role="timer" aria-label="Time left">${["days", "hours", "min", "sec"].map(u => `<div><b></b><span>${u}</span></div>`).join("")}</div>`;
+    });
+    if (!e) return;
+    const tick = () => {
+      const s = Math.max(0, (e.when - new Date()) / 1000 | 0), part = [s / 86400 | 0, (s / 3600 | 0) % 24, (s / 60 | 0) % 60, s % 60];
+      $$("[data-countdown] .clock").forEach(c => $$("b", c).forEach((b, i) => { const t = i ? String(part[i]).padStart(2, "0") : String(part[i]); if (b.textContent !== t) { b.textContent = t; b.classList.remove("flip"); void b.offsetWidth; b.classList.add("flip"); } }));
+    };
+    tick(); timer = setInterval(tick, 1000);
+  });
+}
+
+// ---------- Bees that live on the page: <div data-bees="3"> ----------
+$$("[data-bees]").forEach(el => Bees.roam(el, innerWidth < 700 ? 1 : +el.dataset.bees));
